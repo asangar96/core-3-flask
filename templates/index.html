@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador Total</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            margin-top: 50px; 
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 450px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .contador {
+            font-size: 5em;
+            font-weight: bold;
+            color: #333;
+            margin: 20px 0;
+        }
+        .reinicios {
+            font-size: 1em;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        .botones a, .formulario button {
+            display: inline-block;
+            padding: 10px 15px;
+            margin: 5px;
+            font-size: 1em;
+            text-decoration: none;
+            color: white;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+        .aumentar { background-color: #007bff; }
+        .reiniciar { background-color: #ffc107; }
+        .destruir { background-color: #dc3545; }
+        
+        .formulario { margin-top: 20px; }
+        .formulario button { background-color: #28a745; }
+        .formulario input { 
+            font-size: 1em; 
+            padding: 10px; 
+            width: 80px; 
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contador de Visitas</h1>
+
+        <div class="contador">
+            {{ contador }}
+        </div>
+
+        <div class="reinicios">
+            (El contador se ha reiniciado {{ resets }} veces)
+        </div>
+
+        <div class="botones">
+            <a href="{{ url_for('incrementar_dos') }}" class="aumentar">
+                Aumentar +2
+            </a>
+            
+            <a href="{{ url_for('reiniciar') }}" class="reiniciar">
+                Reiniciar a 0
+            </a>
+        </div>
+        <div class="formulario">
+            <form action="{{ url_for('sumar_custom') }}" method="POST">
+                <label for="numero">Sumar cantidad:</label>
+                <input type="number" name="numero_custom" id="numero" value="1">
+                <button type="submit">Añadir</button>
+            </form>
+        </div>
+        <hr style="margin: 25px 0;">
+    </div>
+</body>
+</html>
